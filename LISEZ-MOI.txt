@@ -1,0 +1,9 @@
+COMPTES -JB V1.0 — première version à valider
+1. Créer un nouveau projet Supabase Comptes-JB (jamais le projet Ménage).
+2. Exécuter installation_JB.sql dans SQL Editor. Créer un seul utilisateur dans Authentication > Users, puis exécuter :
+   insert into public.jb_members(id,name) select id,'Jean' from auth.users where email='VOTRE_EMAIL';
+3. Dans config.js, renseigner l'URL du nouveau projet et sa clé publique publishable (jamais service_role).
+4. Créer un dépôt GitHub Comptes-JB, publier uniquement index.html, app.js, sw.js, config.js, accueil.webp, manifest.webmanifest, icon-192.png, icon-512.png. Activer Pages. Ne pas publier le SQL ni des sauvegardes.
+5. Connexion, création de comptes dans Paramètres, puis Ajouter > Solde initial pour chaque compte. Pour un virement interne, sélectionner le compte source et le destinataire. Saisir une seule opération.
+6. Avant données réelles : vérifier avec montants fictifs un compte banque et un compte épargne, un virement, une sauvegarde/restauration sur base dédiée et le mode hors connexion. Les clôtures restent globales. Les réserves sont rattachées à un compte. Pas de connexion bancaire automatique.
+Limites : SQL et interface non testés sur Supabase/iPhone. La restauration ne restitue pas les anciennes révisions ni l'historique serveur. Le mécanisme de résolution interactive des conflits n'est pas actif dans le code V2.0 fourni ; une erreur de conflit bloque la file de synchronisation. Ne pas utiliser simultanément sur plusieurs appareils avant validation.
